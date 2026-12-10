@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What Is My ZIP Code? Find My Postal Code Now</title>
+<meta name="description" content="Find your ZIP or postal code instantly from where you are, or search the postal code of any address, city or place. Free, no sign-up.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://veyndesk.github.io/Locationtracker/zip-code/">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Veyndesk">
+<meta property="og:title" content="What Is My ZIP Code? Find My Postal Code Now">
+<meta property="og:description" content="Find your ZIP or postal code instantly from where you are, or search the postal code of any address, city or place. Free, no sign-up.">
+<meta property="og:url" content="https://veyndesk.github.io/Locationtracker/zip-code/">
+<meta property="og:image" content="https://veyndesk.github.io/Locationtracker/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/tools.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ZIP / postal code finder", "url": "https://veyndesk.github.io/Locationtracker/zip-code/", "description": "Find your ZIP or postal code instantly from where you are, or search the postal code of any address, city or place. Free, no sign-up.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://veyndesk.github.io/Locationtracker/og-image.png", "publisher": {"@type": "Organization", "name": "Veyndesk", "url": "https://veyndesk.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Location tools", "item": "https://veyndesk.github.io/Locationtracker/tools/"}, {"@type": "ListItem", "position": 2, "name": "ZIP / postal code finder", "item": "https://veyndesk.github.io/Locationtracker/zip-code/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is my ZIP code?", "acceptedAnswer": {"@type": "Answer", "text": "Tap “Use my exact location” and allow location access. The tool reads your position and shows the postal code of the address you are at."}}, {"@type": "Question", "name": "Is a postal code the same as a ZIP code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. “ZIP code” is the name used in the United States. Most other countries, including Sri Lanka, the UK and India, call it a postal code, postcode or PIN code."}}, {"@type": "Question", "name": "Why is the first code only approximate?", "acceptedAnswer": {"@type": "Answer", "text": "Before you allow location access, the code comes from your internet connection, which usually only knows your city. Your exact location gives the correct code."}}, {"@type": "Question", "name": "Is my location saved?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything happens in your browser and nothing is stored."}}]}]}</script>
+<style>.hit{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
+.hit b{font-family:var(--mono);font-size:20px;white-space:nowrap}.hit span{font-size:14px;color:var(--muted);min-width:0}</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2f6bff"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><circle cx="16" cy="16" r="4.5" fill="#fff"/></svg><span>Location Tools<small>by Veyndesk</small></span></a>
+    <div class="spacer"></div>
+    <a class="btn small-btn" href="../tools/" aria-label="All tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All tools</span></a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="../tools/">Location tools</a> › ZIP / postal code finder</p>
+  <div class="hero"><h1>What is my ZIP code?</h1><p>Find the postal code where you are right now, or search for any address or town.</p></div>
+  
+<div class="stack">
+  <div class="result" aria-live="polite">
+    <div class="k" id="zipK">Your ZIP / postal code</div>
+    <div class="v" id="zip"><span class="skeleton"></span></div>
+    <p class="sub" id="zipSub">Checking your area…</p>
+    <div class="row">
+      <button class="primary big-btn" id="gpsBtn">📍 Use my exact location</button>
+      <button class="big-btn hidden" id="copyZip">Copy</button>
+    </div>
+  </div>
+  <div class="card hidden" id="addrCard">
+    <div class="card-h"><h2>Your address</h2></div>
+    <p id="addr" style="margin:0;font-size:16px"></p>
+  </div>
+  <div class="card">
+    <div class="card-h"><h2>Find the postal code of any place</h2></div>
+    <form id="searchForm" class="row" autocomplete="off">
+      <input type="search" id="q" class="grow" placeholder="Street, town or city, e.g. Kandy" aria-label="Place to search" enterkeyhint="search">
+      <button class="primary" type="submit" id="searchBtn">Search</button>
+    </form>
+    <div id="results" class="stack" style="margin-top:12px"></div>
+  </div>
+</div>
+  <section class="info">
+    <div><h2>How it works</h2></div><div class="steps"><div class="card"><h3><b>1</b>Open the page</h3><p>Your approximate postal code appears from your internet connection.</p></div><div class="card"><h3><b>2</b>Tap “Use my exact location”</h3><p>Allow location access to get the postal code for the exact spot you are standing.</p></div><div class="card"><h3><b>3</b>Or search any place</h3><p>Type a street, town or city to see its postal code.</p></div></div><div class="card faq"><h2 style="font-size:18px;margin:0 0 14px">Frequently asked questions</h2><details><summary>What is my ZIP code?</summary><p>Tap “Use my exact location” and allow location access. The tool reads your position and shows the postal code of the address you are at.</p></details><details><summary>Is a postal code the same as a ZIP code?</summary><p>Yes. “ZIP code” is the name used in the United States. Most other countries, including Sri Lanka, the UK and India, call it a postal code, postcode or PIN code.</p></details><details><summary>Why is the first code only approximate?</summary><p>Before you allow location access, the code comes from your internet connection, which usually only knows your city. Your exact location gives the correct code.</p></details><details><summary>Is my location saved?</summary><p>No. Everything happens in your browser and nothing is stored.</p></details></div>
+    <div><h2>More free location tools</h2></div><div class="tools"><a class="tool" href="../"><span class="ic" aria-hidden="true">📍</span><div><b>Where am I?</b><span>See your current address, city and GPS coordinates on a map.</span></div></a><a class="tool" href="../zip-code/" aria-current="page"><span class="ic" aria-hidden="true">📮</span><div><b>My ZIP / postal code</b><span>Find the postal code where you are, or for any place.</span></div></a><a class="tool" href="../my-ip/"><span class="ic" aria-hidden="true">🌐</span><div><b>What is my IP?</b><span>Your public IPv4 and IPv6 address, internet provider and VPN check.</span></div></a><a class="tool" href="../compass/"><span class="ic" aria-hidden="true">🧭</span><div><b>Compass &amp; Qibla</b><span>Online compass for your phone, with the Qibla direction.</span></div></a><a class="tool" href="../share-location/"><span class="ic" aria-hidden="true">📤</span><div><b>Share my location</b><span>Send your exact location by WhatsApp, link or QR code.</span></div></a><a class="tool" href="../land-area/"><span class="ic" aria-hidden="true">📐</span><div><b>Land area calculator</b><span>Measure land on a satellite map in perches, acres and hectares.</span></div></a><a class="tool" href="../#lookup"><span class="ic" aria-hidden="true">🔎</span><div><b>IP address lookup</b><span>See the city and ISP that any IP address belongs to.</span></div></a></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> <a href="https://veyndesk.github.io/">Veyndesk</a></span>
+    <a href="../">Where am I?</a>
+    <a href="../tools/">All tools</a>
+    <a href="https://github.com/veyndesk/Locationtracker" rel="noopener">Source on GitHub</a>
+    <span>Nothing you do here is stored.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/tools.js"></script>
+
+<script>
+
+const { $, esc, copy, locate, geoError, reverse, search, ipInfo } = VT;
+let current = null;
+function show(code, sub, kind) {
+  $('zipK').textContent = kind === 'gps' ? 'Your postal code' : kind === 'ip' ? 'Your approximate postal code' : 'Your ZIP / postal code';
+  $('zip').textContent = code || '—';
+  $('zipSub').textContent = sub;
+  current = code;
+  $('copyZip').classList.toggle('hidden', !code);
+}
+ipInfo().then((d) => {
+  if (current) return;
+  const place = [d.city, d.country].filter(Boolean).join(', ');
+  if (d.postcode) show(d.postcode, 'Approximate, for ' + place + ', from your internet connection. Use your exact location to be sure.', 'ip');
+  else show('', 'Near ' + place + '. Use your exact location to get your postal code.', 'ip');
+}).catch(() => { if (!current) show('', 'Tap the button to find your postal code.', ''); });
+
+$('gpsBtn').addEventListener('click', async () => {
+  const b = $('gpsBtn'); b.disabled = true; b.textContent = 'Finding you…';
+  try {
+    const fix = await locate({ target: 50, maxMs: 12000 });
+    const a = await reverse(fix.lat, fix.lng);
+    if (!a) throw { message: 'The address service did not answer. Try again in a moment.' };
+    $('addrCard').classList.remove('hidden'); $('addr').textContent = a.full;
+    if (a.postcode) show(a.postcode, [a.area, a.city, a.country].filter((x, i, r) => x && r.indexOf(x) === i).join(', '), 'gps');
+    else show('', 'No postal code is listed for this exact spot. Try searching your town below.', 'gps');
+  } catch (e) {
+    show(current, geoError(e), '');
+  } finally { b.disabled = false; b.textContent = '📍 Use my exact location'; }
+});
+$('copyZip').addEventListener('click', () => current && copy(current, 'Postal code'));
+
+$('searchForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const q = $('q').value.trim(); if (!q) return;
+  const out = $('results'); out.innerHTML = '<p class="msg">Searching…</p>';
+  try {
+    const hits = await search(q, 5);
+    if (!hits.length) { out.innerHTML = '<p class="msg">No places found. Try adding the town or country.</p>'; return; }
+    for (const h of hits) if (!h.postcode) { const a = await reverse(h.lat, h.lng); h.postcode = a && a.postcode; }
+    out.innerHTML = hits.map((h) => '<div class="hit"><span>' + esc(h.name) + '</span>' +
+      (h.postcode ? '<b>' + esc(h.postcode) + '</b>' : '<span>no code listed</span>') + '</div>').join('');
+  } catch { out.innerHTML = '<p class="msg bad">The search service did not answer. Try again.</p>'; }
+});
+
+</script>
+</body>
+</html>
