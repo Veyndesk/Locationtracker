@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Online Compass &amp; Qibla Direction – Free Compass for Your Phone</title>
+<meta name="description" content="Use your phone as a compass online. See which way you are facing in degrees and find the Qibla direction to Mecca from where you are. No app needed.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://veyndesk.github.io/Locationtracker/compass/">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Veyndesk">
+<meta property="og:title" content="Online Compass &amp; Qibla Direction – Free Compass for Your Phone">
+<meta property="og:description" content="Use your phone as a compass online. See which way you are facing in degrees and find the Qibla direction to Mecca from where you are. No app needed.">
+<meta property="og:url" content="https://veyndesk.github.io/Locationtracker/compass/">
+<meta property="og:image" content="https://veyndesk.github.io/Locationtracker/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/tools.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Online compass & Qibla finder", "url": "https://veyndesk.github.io/Locationtracker/compass/", "description": "Use your phone as a compass online. See which way you are facing in degrees and find the Qibla direction to Mecca from where you are. No app needed.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://veyndesk.github.io/Locationtracker/og-image.png", "publisher": {"@type": "Organization", "name": "Veyndesk", "url": "https://veyndesk.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Location tools", "item": "https://veyndesk.github.io/Locationtracker/tools/"}, {"@type": "ListItem", "position": 2, "name": "Online compass & Qibla finder", "item": "https://veyndesk.github.io/Locationtracker/compass/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this compass work without an app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It uses your phone's built-in compass sensor through the browser. Nothing to install."}}, {"@type": "Question", "name": "How do I find the Qibla direction?", "acceptedAnswer": {"@type": "Answer", "text": "Allow location, then turn until the green Kaaba marker is under the red arrow at the top. The Qibla bearing in degrees is also shown."}}, {"@type": "Question", "name": "Why does the compass not work on my laptop?", "acceptedAnswer": {"@type": "Answer", "text": "Most laptops and desktop computers do not have a compass sensor. Open the page on a phone or tablet."}}, {"@type": "Question", "name": "How accurate is it?", "acceptedAnswer": {"@type": "Answer", "text": "Usually within a few degrees. Metal objects, magnets and phone cases with magnets can throw it off; calibrate with a figure-8 motion."}}]}]}</script>
+<style>.dialwrap{position:relative;width:min(300px,82vw);aspect-ratio:1;margin:8px auto 0}
+.dial{width:100%;height:100%;transition:transform .12s linear}
+.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:18px solid var(--bad);z-index:2}
+.readout{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.readout b{font-size:clamp(34px,10vw,46px);font-weight:750;letter-spacing:-.03em;font-family:var(--mono)}
+.readout span{color:var(--muted);font-weight:600}
+.dial .ring{fill:var(--surface-2);stroke:var(--border);stroke-width:2}
+.dial .tick{stroke:var(--muted);stroke-width:1.5}.dial .tick.major{stroke:var(--text);stroke-width:2.5}
+.dial text{fill:var(--text);font:700 20px system-ui;text-anchor:middle;dominant-baseline:middle}
+.dial text.n{fill:var(--bad)}.dial text.small{font-size:12px;fill:var(--muted);font-weight:600}
+.dial .qmark{fill:var(--good)}
+.onqibla .dialwrap{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--good) 60%,transparent))}</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2f6bff"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><circle cx="16" cy="16" r="4.5" fill="#fff"/></svg><span>Location Tools<small>by Veyndesk</small></span></a>
+    <div class="spacer"></div>
+    <a class="btn small-btn" href="../tools/" aria-label="All tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All tools</span></a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="../tools/">Location tools</a> › Online compass &amp; Qibla finder</p>
+  <div class="hero"><h1>Online compass &amp; Qibla direction</h1><p>Hold your phone flat and see which way you are facing. Turn until the green marker is at the top to face the Qibla.</p></div>
+  
+<div class="grid2">
+  <div class="card center">
+    <div class="dialwrap">
+      <div class="pointer" aria-hidden="true"></div>
+      <svg id="dial" class="dial" viewBox="0 0 300 300" aria-hidden="true"></svg>
+      <div class="readout"><b id="deg">—</b><span id="card">Tap start</span></div>
+    </div>
+    <p class="sub" id="facing" style="min-height:1.5em;margin:12px 0 10px"></p>
+    <div class="row" style="justify-content:center">
+      <button class="primary big-btn" id="startBtn">🧭 Start compass</button>
+    </div>
+    <p class="msg" id="compassMsg">Works on phones and tablets with a compass sensor.</p>
+  </div>
+  <div class="stack">
+    <div class="result">
+      <div class="k">Qibla direction</div>
+      <div class="v" id="qibla">—</div>
+      <p class="sub" id="qiblaSub">Finding your location…</p>
+      <div class="row"><button class="big-btn" id="qiblaGps">📍 Use my exact location</button></div>
+    </div>
+    <div class="note"><b>Tips for an accurate reading</b><ul>
+      <li>Hold the phone flat, screen facing up.</li>
+      <li>Keep away from metal, magnets, cars and speakers.</li>
+      <li>If the reading jumps, move the phone in a figure-8 a few times to calibrate.</li></ul></div>
+  </div>
+</div>
+  <section class="info">
+    <div><h2>How it works</h2></div><div class="steps"><div class="card"><h3><b>1</b>Tap “Start compass”</h3><p>On iPhone, allow motion access when asked.</p></div><div class="card"><h3><b>2</b>Hold your phone flat</h3><p>The red arrow at the top shows the direction you are facing.</p></div><div class="card"><h3><b>3</b>Find the Qibla</h3><p>Turn until the green 🕋 marker reaches the red arrow. The page tells you when you are facing it.</p></div></div><div class="card faq"><h2 style="font-size:18px;margin:0 0 14px">Frequently asked questions</h2><details><summary>Does this compass work without an app?</summary><p>Yes. It uses your phone&#x27;s built-in compass sensor through the browser. Nothing to install.</p></details><details><summary>How do I find the Qibla direction?</summary><p>Allow location, then turn until the green Kaaba marker is under the red arrow at the top. The Qibla bearing in degrees is also shown.</p></details><details><summary>Why does the compass not work on my laptop?</summary><p>Most laptops and desktop computers do not have a compass sensor. Open the page on a phone or tablet.</p></details><details><summary>How accurate is it?</summary><p>Usually within a few degrees. Metal objects, magnets and phone cases with magnets can throw it off; calibrate with a figure-8 motion.</p></details></div>
+    <div><h2>More free location tools</h2></div><div class="tools"><a class="tool" href="../"><span class="ic" aria-hidden="true">📍</span><div><b>Where am I?</b><span>See your current address, city and GPS coordinates on a map.</span></div></a><a class="tool" href="../zip-code/"><span class="ic" aria-hidden="true">📮</span><div><b>My ZIP / postal code</b><span>Find the postal code where you are, or for any place.</span></div></a><a class="tool" href="../my-ip/"><span class="ic" aria-hidden="true">🌐</span><div><b>What is my IP?</b><span>Your public IPv4 and IPv6 address, internet provider and VPN check.</span></div></a><a class="tool" href="../compass/" aria-current="page"><span class="ic" aria-hidden="true">🧭</span><div><b>Compass &amp; Qibla</b><span>Online compass for your phone, with the Qibla direction.</span></div></a><a class="tool" href="../share-location/"><span class="ic" aria-hidden="true">📤</span><div><b>Share my location</b><span>Send your exact location by WhatsApp, link or QR code.</span></div></a><a class="tool" href="../land-area/"><span class="ic" aria-hidden="true">📐</span><div><b>Land area calculator</b><span>Measure land on a satellite map in perches, acres and hectares.</span></div></a><a class="tool" href="../#lookup"><span class="ic" aria-hidden="true">🔎</span><div><b>IP address lookup</b><span>See the city and ISP that any IP address belongs to.</span></div></a></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> <a href="https://veyndesk.github.io/">Veyndesk</a></span>
+    <a href="../">Where am I?</a>
+    <a href="../tools/">All tools</a>
+    <a href="https://github.com/veyndesk/Locationtracker" rel="noopener">Source on GitHub</a>
+    <span>Nothing you do here is stored.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/tools.js"></script>
+
+<script>
+
+const { $, locate, geoError, ipInfo } = VT;
+const KAABA = [21.422487, 39.826206];
+const toRad = (d) => d * Math.PI / 180, toDeg = (r) => r * 180 / Math.PI;
+function bearing(lat1, lon1, lat2, lon2) {
+  const y = Math.sin(toRad(lon2 - lon1)) * Math.cos(toRad(lat2));
+  const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) - Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(toRad(lon2 - lon1));
+  return (toDeg(Math.atan2(y, x)) + 360) % 360;
+}
+function distKm(lat1, lon1, lat2, lon2) {
+  const a = Math.sin(toRad(lat2 - lat1) / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(toRad(lon2 - lon1) / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(a));
+}
+const NAMES = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+const cardinal = (d) => NAMES[Math.round(d / 22.5) % 16];
+
+// draw dial
+(function drawDial() {
+  let s = '<circle class="ring" cx="150" cy="150" r="146"/>';
+  for (let d = 0; d < 360; d += 5) {
+    const major = d % 30 === 0, r1 = major ? 124 : 132, a = toRad(d);
+    s += '<line class="tick' + (major ? ' major' : '') + '" x1="' + (150 + r1 * Math.sin(a)) + '" y1="' + (150 - r1 * Math.cos(a)) +
+      '" x2="' + (150 + 142 * Math.sin(a)) + '" y2="' + (150 - 142 * Math.cos(a)) + '"/>';
+  }
+  [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(([t, d]) => {
+    const a = toRad(d); s += '<text class="' + (t === 'N' ? 'n' : '') + '" x="' + (150 + 104 * Math.sin(a)) + '" y="' + (150 - 104 * Math.cos(a)) + '">' + t + '</text>';
+  });
+  [30, 60, 120, 150, 210, 240, 300, 330].forEach((d) => { const a = toRad(d); s += '<text class="small" x="' + (150 + 106 * Math.sin(a)) + '" y="' + (150 - 106 * Math.cos(a)) + '">' + d + '</text>'; });
+  s += '<g id="qg" style="display:none"><circle class="qmark" r="13" cx="150" cy="22"/><text x="150" y="23" style="font-size:14px;fill:#fff">🕋</text></g>';
+  $('dial').innerHTML = s;
+})();
+
+let qibla = null, heading = null, smooth = null, gotEvent = false;
+function setQibla(lat, lng, label) {
+  qibla = bearing(lat, lng, KAABA[0], KAABA[1]);
+  $('qibla').textContent = Math.round(qibla) + '° ' + cardinal(qibla);
+  $('qiblaSub').textContent = label + ' · ' + Math.round(distKm(lat, lng, KAABA[0], KAABA[1])).toLocaleString() + ' km to Mecca';
+  const g = document.getElementById('qg'); g.style.display = ''; g.setAttribute('transform', 'rotate(' + qibla + ' 150 150)');
+  update();
+}
+ipInfo().then((d) => { if (qibla === null && d.lat) setQibla(d.lat, d.lng, 'From ' + [d.city, d.country].filter(Boolean).join(', ') + ' (approximate)'); })
+  .catch(() => { $('qiblaSub').textContent = 'Tap the button to find your Qibla direction.'; });
+$('qiblaGps').addEventListener('click', async () => {
+  const b = $('qiblaGps'); b.disabled = true; b.textContent = 'Finding you…';
+  try { const f = await locate({ target: 100, maxMs: 10000 }); setQibla(f.lat, f.lng, 'From your exact location'); }
+  catch (e) { $('qiblaSub').textContent = geoError(e); }
+  finally { b.disabled = false; b.textContent = '📍 Use my exact location'; }
+});
+
+function update() {
+  if (heading === null) return;
+  $('dial').style.transform = 'rotate(' + (-heading) + 'deg)';
+  $('deg').textContent = Math.round(heading) + '°';
+  $('card').textContent = cardinal(heading);
+  if (qibla !== null) {
+    const diff = ((qibla - heading + 540) % 360) - 180;
+    const on = Math.abs(diff) <= 5;
+    document.body.classList.toggle('onqibla', on);
+    $('facing').innerHTML = on ? '<b class="good">✓ You are facing the Qibla</b>' :
+      'Turn ' + (diff > 0 ? 'right' : 'left') + ' ' + Math.round(Math.abs(diff)) + '° to face the Qibla';
+    if (on && !update.buzzed && navigator.vibrate) { navigator.vibrate(60); update.buzzed = true; }
+    if (!on) update.buzzed = false;
+  }
+}
+function onOrient(e) {
+  let h = null;
+  if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;            // iOS
+  else if (e.absolute && typeof e.alpha === 'number') h = 360 - e.alpha;                   // Android
+  if (h === null) return;
+  const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+  h = (h + ang + 360) % 360;
+  gotEvent = true;
+  // smooth on the circle
+  if (smooth === null) smooth = h; else { const d = ((h - smooth + 540) % 360) - 180; smooth = (smooth + d * 0.25 + 360) % 360; }
+  heading = smooth; update();
+}
+$('startBtn').addEventListener('click', async () => {
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+    let r = 'granted';
+    try { r = await DeviceOrientationEvent.requestPermission(); } catch {}
+    // Only iOS truly gates the sensor behind this prompt; elsewhere keep listening regardless.
+    if (r !== 'granted' && isIOS) { $('compassMsg').textContent = 'Motion access was not allowed. Close and reopen Safari, then tap Start and choose Allow.'; return; }
+  }
+  if ('ondeviceorientationabsolute' in window) window.addEventListener('deviceorientationabsolute', onOrient);
+  else window.addEventListener('deviceorientation', onOrient);
+  $('startBtn').classList.add('hidden');
+  $('compassMsg').textContent = 'Hold the phone flat. Move it in a figure-8 if the reading jumps.';
+  setTimeout(() => { if (!gotEvent) { $('compassMsg').innerHTML = '<span class="warn">No compass sensor found on this device.</span> Open this page on your phone. The Qibla bearing on the right still works on any device.'; $('card').textContent = 'No sensor'; } }, 2500);
+});
+
+</script>
+</body>
+</html>
