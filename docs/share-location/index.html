@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Share My Location – Send Your Exact Location by WhatsApp or Link</title>
+<meta name="description" content="Share your exact current location in seconds. Send a map link by WhatsApp, SMS or email, or show a QR code. No app or account needed.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://veyndesk.github.io/Locationtracker/share-location/">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Veyndesk">
+<meta property="og:title" content="Share My Location – Send Your Exact Location by WhatsApp or Link">
+<meta property="og:description" content="Share your exact current location in seconds. Send a map link by WhatsApp, SMS or email, or show a QR code. No app or account needed.">
+<meta property="og:url" content="https://veyndesk.github.io/Locationtracker/share-location/">
+<meta property="og:image" content="https://veyndesk.github.io/Locationtracker/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/tools.css">
+<link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Share my location", "url": "https://veyndesk.github.io/Locationtracker/share-location/", "description": "Share your exact current location in seconds. Send a map link by WhatsApp, SMS or email, or show a QR code. No app or account needed.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://veyndesk.github.io/Locationtracker/og-image.png", "publisher": {"@type": "Organization", "name": "Veyndesk", "url": "https://veyndesk.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Location tools", "item": "https://veyndesk.github.io/Locationtracker/tools/"}, {"@type": "ListItem", "position": 2, "name": "Share my location", "item": "https://veyndesk.github.io/Locationtracker/share-location/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I share my location on WhatsApp without the app's live location?", "acceptedAnswer": {"@type": "Answer", "text": "Tap “Get my location”, then the green WhatsApp button. Your address and a map link are filled in, ready to send."}}, {"@type": "Question", "name": "Does the person need an app?", "acceptedAnswer": {"@type": "Answer", "text": "No. The link opens a map in any browser, with buttons for directions and Google Maps."}}, {"@type": "Question", "name": "Is this live location?", "acceptedAnswer": {"@type": "Answer", "text": "No. It shares one fixed spot. It does not track you or update after you send it."}}, {"@type": "Question", "name": "Is my location stored anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The link itself contains the coordinates. Nothing is saved on any server."}}]}]}</script>
+<style>#sMap,#vMap{height:min(52vh,420px)}</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2f6bff"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><circle cx="16" cy="16" r="4.5" fill="#fff"/></svg><span>Location Tools<small>by Veyndesk</small></span></a>
+    <div class="spacer"></div>
+    <a class="btn small-btn" href="../tools/" aria-label="All tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All tools</span></a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="../tools/">Location tools</a> › Share my location</p>
+  <div class="hero"><h1>Share my location</h1><p>Send your exact spot to anyone by WhatsApp, link or QR code. They open it in any browser or in Google Maps.</p></div>
+  
+<div id="viewer" class="stack hidden">
+  <div class="result">
+    <div class="k" id="vK">Shared location</div>
+    <div class="v" style="font-size:clamp(24px,6.5vw,34px)" id="vName">…</div>
+    <p class="sub" id="vAddr"></p>
+    <div class="row">
+      <a class="btn primary big-btn" id="vDir" target="_blank" rel="noopener">🧭 Get directions</a>
+      <a class="btn big-btn" id="vGmaps" target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
+  </div>
+  <div class="map" id="vMap"></div>
+  <a class="btn" href="./">📤 Share your own location</a>
+</div>
+
+<div id="sender" class="stack">
+  <div class="result" id="sStart">
+    <div class="k">Your location</div>
+    <div class="v" style="font-size:clamp(22px,6vw,30px)" id="sAddr">Not found yet</div>
+    <p class="sub" id="sSub">Tap the button and allow location access.</p>
+    <div class="row"><button class="primary big-btn" id="getBtn">📍 Get my location</button></div>
+  </div>
+  <div class="grid2 hidden" id="sharePanel">
+    <div class="stack">
+      <div class="map" id="sMap"></div>
+      <p class="msg" style="margin:0">Not quite right? Drag the pin to the exact spot.</p>
+    </div>
+    <div class="card stack">
+      <label class="field">Add a note (optional)<input type="text" id="note" maxlength="60" placeholder="e.g. Blue gate, 2nd floor"></label>
+      <a class="btn wa big-btn block" id="waBtn" target="_blank" rel="noopener">WhatsApp</a>
+      <div class="row">
+        <button class="grow" id="nativeBtn">Share…</button>
+        <button class="grow" id="copyBtn">Copy link</button>
+        <button class="grow" id="qrBtn">QR code</button>
+      </div>
+      <div id="qrBox" class="center hidden"><div id="qr" style="display:inline-block;background:#fff;padding:10px;border-radius:12px"></div><p class="msg">Let someone scan this with their phone camera.</p></div>
+      <p class="msg" style="margin:0">The link contains only these coordinates. Nothing is stored and the location does not update after you send it.</p>
+    </div>
+  </div>
+</div>
+  <section class="info">
+    <div><h2>How it works</h2></div><div class="steps"><div class="card"><h3><b>1</b>Tap “Get my location”</h3><p>Allow location access. Your address and a map pin appear.</p></div><div class="card"><h3><b>2</b>Check the pin</h3><p>Drag it if you want to share a slightly different spot, like a gate or entrance.</p></div><div class="card"><h3><b>3</b>Send it</h3><p>Tap WhatsApp, share it any other way, copy the link, or show the QR code.</p></div></div><div class="card faq"><h2 style="font-size:18px;margin:0 0 14px">Frequently asked questions</h2><details><summary>How do I share my location on WhatsApp without the app&#x27;s live location?</summary><p>Tap “Get my location”, then the green WhatsApp button. Your address and a map link are filled in, ready to send.</p></details><details><summary>Does the person need an app?</summary><p>No. The link opens a map in any browser, with buttons for directions and Google Maps.</p></details><details><summary>Is this live location?</summary><p>No. It shares one fixed spot. It does not track you or update after you send it.</p></details><details><summary>Is my location stored anywhere?</summary><p>No. The link itself contains the coordinates. Nothing is saved on any server.</p></details></div>
+    <div><h2>More free location tools</h2></div><div class="tools"><a class="tool" href="../"><span class="ic" aria-hidden="true">📍</span><div><b>Where am I?</b><span>See your current address, city and GPS coordinates on a map.</span></div></a><a class="tool" href="../zip-code/"><span class="ic" aria-hidden="true">📮</span><div><b>My ZIP / postal code</b><span>Find the postal code where you are, or for any place.</span></div></a><a class="tool" href="../my-ip/"><span class="ic" aria-hidden="true">🌐</span><div><b>What is my IP?</b><span>Your public IPv4 and IPv6 address, internet provider and VPN check.</span></div></a><a class="tool" href="../compass/"><span class="ic" aria-hidden="true">🧭</span><div><b>Compass &amp; Qibla</b><span>Online compass for your phone, with the Qibla direction.</span></div></a><a class="tool" href="../share-location/" aria-current="page"><span class="ic" aria-hidden="true">📤</span><div><b>Share my location</b><span>Send your exact location by WhatsApp, link or QR code.</span></div></a><a class="tool" href="../land-area/"><span class="ic" aria-hidden="true">📐</span><div><b>Land area calculator</b><span>Measure land on a satellite map in perches, acres and hectares.</span></div></a><a class="tool" href="../#lookup"><span class="ic" aria-hidden="true">🔎</span><div><b>IP address lookup</b><span>See the city and ISP that any IP address belongs to.</span></div></a></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> <a href="https://veyndesk.github.io/">Veyndesk</a></span>
+    <a href="../">Where am I?</a>
+    <a href="../tools/">All tools</a>
+    <a href="https://github.com/veyndesk/Locationtracker" rel="noopener">Source on GitHub</a>
+    <span>Nothing you do here is stored.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/tools.js"></script>
+<script src="../vendor/leaflet/leaflet.js"></script><script src="../vendor/qrcode/qrcode.js"></script>
+<script>
+
+const { $, esc, copy, toast, locate, geoError, reverse, makeMap, accent } = VT;
+const PAGE = location.origin + location.pathname;
+const params = new URLSearchParams(location.search);
+const ll = (params.get('ll') || '').split(',').map(Number);
+const pinIcon = () => L.divIcon({ className: '', iconSize: [30, 42], iconAnchor: [15, 40],
+  html: '<svg width="30" height="42" viewBox="0 0 30 42"><path d="M15 41s13-13.4 13-25A13 13 0 0 0 2 16c0 11.6 13 25 13 25z" fill="' + accent() + '" stroke="#fff" stroke-width="2.5"/><circle cx="15" cy="16" r="5" fill="#fff"/></svg>' });
+const gmaps = (lat, lng) => 'https://www.google.com/maps/search/?api=1&query=' + lat + ',' + lng;
+
+if (ll.length === 2 && ll.every(Number.isFinite) && Math.abs(ll[0]) <= 90 && Math.abs(ll[1]) <= 180) {
+  // ---------- viewer ----------
+  const [lat, lng] = ll, note = (params.get('n') || '').slice(0, 60);
+  $('sender').classList.add('hidden'); $('viewer').classList.remove('hidden');
+  document.title = 'Shared location' + (note ? ': ' + note : '');
+  $('vName').textContent = note || 'Someone shared this location with you';
+  $('vAddr').textContent = lat.toFixed(5) + ', ' + lng.toFixed(5);
+  $('vDir').href = 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng;
+  $('vGmaps').href = gmaps(lat, lng);
+  const m = makeMap($('vMap'));
+  if (m) { m.setView([lat, lng], 17); L.marker([lat, lng], { icon: pinIcon() }).addTo(m); }
+  reverse(lat, lng).then((a) => { if (a) $('vAddr').textContent = a.full; });
+} else {
+  // ---------- sender ----------
+  let pos = null, addr = null, map = null, marker = null;
+  const link = () => PAGE + '?ll=' + pos.lat.toFixed(5) + ',' + pos.lng.toFixed(5) + ($('note').value.trim() ? '&n=' + encodeURIComponent($('note').value.trim()) : '');
+  const message = () => '📍 My location' + ($('note').value.trim() ? ' (' + $('note').value.trim() + ')' : '') + ':\n' + (addr ? addr + '\n' : '') + link();
+  function refresh() {
+    $('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(message());
+    if (!$('qrBox').classList.contains('hidden')) drawQr();
+  }
+  async function setPos(lat, lng, acc) {
+    pos = { lat, lng };
+    $('sSub').textContent = lat.toFixed(5) + ', ' + lng.toFixed(5) + (acc ? ' · ± ' + Math.round(acc) + ' m' : '');
+    refresh();
+    const a = await reverse(lat, lng);
+    if (pos.lat !== lat || pos.lng !== lng) return;
+    addr = a ? a.full : null;
+    $('sAddr').textContent = a ? a.line1 : 'Location found';
+    if (a && a.line2) $('sSub').textContent = a.line2 + (acc ? ' · ± ' + Math.round(acc) + ' m' : '');
+    refresh();
+  }
+  function drawQr() {
+    const qr = qrcode(0, 'M'); qr.addData(link()); qr.make();
+    $('qr').innerHTML = qr.createSvgTag({ cellSize: 5, margin: 0 });
+  }
+  $('getBtn').addEventListener('click', async () => {
+    const b = $('getBtn'); b.disabled = true; b.textContent = 'Finding you…';
+    try {
+      const f = await locate({ target: 20, maxMs: 15000, onUpdate: (x) => { $('sSub').textContent = 'Improving accuracy… ± ' + Math.round(x.acc) + ' m'; } });
+      $('sharePanel').classList.remove('hidden');
+      if (!map) {
+        map = makeMap($('sMap'));
+        if (map) {
+          marker = L.marker([f.lat, f.lng], { icon: pinIcon(), draggable: true }).addTo(map);
+          marker.on('dragend', () => { const p = marker.getLatLng(); setPos(p.lat, p.lng, 0); });
+        }
+      }
+      if (map) { map.invalidateSize(); map.setView([f.lat, f.lng], 18); marker.setLatLng([f.lat, f.lng]); }
+      await setPos(f.lat, f.lng, f.acc);
+      b.textContent = '🔄 Update my location';
+    } catch (e) { $('sSub').textContent = geoError(e); b.textContent = '📍 Get my location'; }
+    finally { b.disabled = false; }
+  });
+  $('note').addEventListener('input', refresh);
+  $('copyBtn').addEventListener('click', () => pos && copy(message(), 'Location link'));
+  $('nativeBtn').addEventListener('click', async () => {
+    if (!pos) return;
+    if (navigator.share) { try { await navigator.share({ title: 'My location', text: message() }); } catch {} }
+    else copy(message(), 'Location link');
+  });
+  $('qrBtn').addEventListener('click', () => { if (!pos) return; $('qrBox').classList.toggle('hidden'); if (!$('qrBox').classList.contains('hidden')) drawQr(); });
+}
+
+</script>
+</body>
+</html>
