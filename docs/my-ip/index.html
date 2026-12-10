@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What Is My IP Address? See My Public IPv4 &amp; IPv6</title>
+<meta name="description" content="See your public IP address (IPv4 and IPv6), internet provider, location and whether you are on a VPN or proxy. Free and instant.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://veyndesk.github.io/Locationtracker/my-ip/">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Veyndesk">
+<meta property="og:title" content="What Is My IP Address? See My Public IPv4 &amp; IPv6">
+<meta property="og:description" content="See your public IP address (IPv4 and IPv6), internet provider, location and whether you are on a VPN or proxy. Free and instant.">
+<meta property="og:url" content="https://veyndesk.github.io/Locationtracker/my-ip/">
+<meta property="og:image" content="https://veyndesk.github.io/Locationtracker/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/tools.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "What is my IP address", "url": "https://veyndesk.github.io/Locationtracker/my-ip/", "description": "See your public IP address (IPv4 and IPv6), internet provider, location and whether you are on a VPN or proxy. Free and instant.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://veyndesk.github.io/Locationtracker/og-image.png", "publisher": {"@type": "Organization", "name": "Veyndesk", "url": "https://veyndesk.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Location tools", "item": "https://veyndesk.github.io/Locationtracker/tools/"}, {"@type": "ListItem", "position": 2, "name": "What is my IP address", "item": "https://veyndesk.github.io/Locationtracker/my-ip/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is my IP address?", "acceptedAnswer": {"@type": "Answer", "text": "It is the public address your internet provider gives your connection. Every website you visit sees it. This page shows it at the top."}}, {"@type": "Question", "name": "What is the difference between IPv4 and IPv6?", "acceptedAnswer": {"@type": "Answer", "text": "IPv4 addresses look like 112.134.10.20. IPv6 addresses are longer, like 2402:4000:1234::1. Many connections have both; some only have IPv4."}}, {"@type": "Question", "name": "Can someone find my home from my IP?", "acceptedAnswer": {"@type": "Answer", "text": "Not exactly. An IP address usually points to your city or your provider's office, not your house."}}, {"@type": "Question", "name": "Why does it say VPN detected?", "acceptedAnswer": {"@type": "Answer", "text": "Your address belongs to a VPN, proxy or hosting company, so websites see that company instead of your home connection."}}]}]}</script>
+<style></style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2f6bff"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><circle cx="16" cy="16" r="4.5" fill="#fff"/></svg><span>Location Tools<small>by Veyndesk</small></span></a>
+    <div class="spacer"></div>
+    <a class="btn small-btn" href="../tools/" aria-label="All tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All tools</span></a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="../tools/">Location tools</a> › What is my IP address</p>
+  <div class="hero"><h1>What is my IP address?</h1><p>Your public IP address is how websites see your connection. Here it is, with your provider and location.</p></div>
+  
+<div class="stack">
+  <div class="result" aria-live="polite">
+    <div class="k">Your public IP address</div>
+    <div class="v mono" id="ip"><span class="skeleton"></span></div>
+    <p class="sub" id="ipSub">Checking your connection…</p>
+    <div class="row"><button class="primary big-btn" id="copyIp" disabled>Copy IP</button></div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h2>Connection details</h2></div>
+    <dl class="kv">
+      <dt>IPv4</dt><dd id="v4">…</dd>
+      <dt>IPv6</dt><dd id="v6">…</dd>
+      <dt>Provider</dt><dd id="isp">…</dd>
+      <dt>Location</dt><dd id="loc">…</dd>
+      <dt>Timezone</dt><dd id="tz">…</dd>
+      <dt>VPN / proxy</dt><dd id="vpn">…</dd>
+    </dl>
+    <p class="msg">The location is where your provider registered this address, usually your city, not your exact spot. For that, use <a href="../">Where am I?</a></p>
+  </div>
+  <a class="btn" href="../#lookup">🔎 Look up a different IP address</a>
+</div>
+  <section class="info">
+    <div><h2>How it works</h2></div><div class="steps"><div class="card"><h3><b>1</b>Open this page</h3><p>Your public IP address appears straight away.</p></div><div class="card"><h3><b>2</b>Check the details</h3><p>See your provider, your IPv6 address if you have one, and whether a VPN is detected.</p></div><div class="card"><h3><b>3</b>Copy it</h3><p>Tap “Copy IP” to paste it into a support chat, router setup or firewall rule.</p></div></div><div class="card faq"><h2 style="font-size:18px;margin:0 0 14px">Frequently asked questions</h2><details><summary>What is my IP address?</summary><p>It is the public address your internet provider gives your connection. Every website you visit sees it. This page shows it at the top.</p></details><details><summary>What is the difference between IPv4 and IPv6?</summary><p>IPv4 addresses look like 112.134.10.20. IPv6 addresses are longer, like 2402:4000:1234::1. Many connections have both; some only have IPv4.</p></details><details><summary>Can someone find my home from my IP?</summary><p>Not exactly. An IP address usually points to your city or your provider&#x27;s office, not your house.</p></details><details><summary>Why does it say VPN detected?</summary><p>Your address belongs to a VPN, proxy or hosting company, so websites see that company instead of your home connection.</p></details></div>
+    <div><h2>More free location tools</h2></div><div class="tools"><a class="tool" href="../"><span class="ic" aria-hidden="true">📍</span><div><b>Where am I?</b><span>See your current address, city and GPS coordinates on a map.</span></div></a><a class="tool" href="../zip-code/"><span class="ic" aria-hidden="true">📮</span><div><b>My ZIP / postal code</b><span>Find the postal code where you are, or for any place.</span></div></a><a class="tool" href="../my-ip/" aria-current="page"><span class="ic" aria-hidden="true">🌐</span><div><b>What is my IP?</b><span>Your public IPv4 and IPv6 address, internet provider and VPN check.</span></div></a><a class="tool" href="../compass/"><span class="ic" aria-hidden="true">🧭</span><div><b>Compass &amp; Qibla</b><span>Online compass for your phone, with the Qibla direction.</span></div></a><a class="tool" href="../share-location/"><span class="ic" aria-hidden="true">📤</span><div><b>Share my location</b><span>Send your exact location by WhatsApp, link or QR code.</span></div></a><a class="tool" href="../land-area/"><span class="ic" aria-hidden="true">📐</span><div><b>Land area calculator</b><span>Measure land on a satellite map in perches, acres and hectares.</span></div></a><a class="tool" href="../#lookup"><span class="ic" aria-hidden="true">🔎</span><div><b>IP address lookup</b><span>See the city and ISP that any IP address belongs to.</span></div></a></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> <a href="https://veyndesk.github.io/">Veyndesk</a></span>
+    <a href="../">Where am I?</a>
+    <a href="../tools/">All tools</a>
+    <a href="https://github.com/veyndesk/Locationtracker" rel="noopener">Source on GitHub</a>
+    <span>Nothing you do here is stored.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/tools.js"></script>
+
+<script>
+
+const { $, esc, copy, fetchJson, ipInfo, flagImg } = VT;
+let main = null;
+const set = (id, v) => { $(id).innerHTML = v; };
+(async () => {
+  let v4 = null, v6 = null;
+  try { v4 = (await fetchJson('https://api.ipify.org?format=json')).ip; } catch {}
+  try { const x = (await fetchJson('https://api64.ipify.org?format=json')).ip; if (x && x.includes(':')) v6 = x; } catch {}
+  let info = null;
+  try { info = await ipInfo(v4 || v6 || ''); } catch {}
+  if (!v4 && info && info.ip && !info.ip.includes(':')) v4 = info.ip;
+  if (!v6 && info && info.ip && info.ip.includes(':')) v6 = info.ip;
+  main = v4 || v6;
+  set('ip', main ? esc(main) : '—');
+  $('ip').style.fontSize = main && main.length > 20 ? 'clamp(18px,5.2vw,30px)' : '';
+  $('copyIp').disabled = !main;
+  set('v4', v4 ? esc(v4) : '<span class="muted">not available</span>');
+  set('v6', v6 ? esc(v6) : '<span class="muted">not available on this connection</span>');
+  if (info) {
+    set('ipSub', esc([info.isp, [info.city, info.country].filter(Boolean).join(', ')].filter(Boolean).join(' · ')));
+    set('isp', esc(info.isp || '—') + (info.asn ? ' · AS' + esc(info.asn) : ''));
+    set('loc', flagImg(info.countryCode, 20) + ' ' + esc([info.city, info.region, info.country].filter(Boolean).join(', ') || '—'));
+    set('tz', esc(info.timezone || '—'));
+  } else {
+    set('ipSub', 'Could not load provider details. An ad blocker may be blocking them.');
+    ['isp', 'loc', 'tz'].forEach((id) => set(id, '—'));
+  }
+  try {
+    const s = await fetchJson('https://api.ipapi.is/?q=' + encodeURIComponent(main));
+    const flags = [s.is_vpn && 'VPN', s.is_proxy && 'proxy', s.is_tor && 'Tor', s.is_datacenter && 'data centre / hosting'].filter(Boolean);
+    set('vpn', flags.length ? '<span class="chip warn"><i></i>Likely ' + esc(flags.join(', ')) + '</span>' : '<span class="chip good"><i></i>No VPN or proxy detected</span>');
+  } catch { set('vpn', '<span class="muted">check unavailable</span>'); }
+})();
+$('copyIp').addEventListener('click', () => main && copy(main, 'IP address'));
+
+</script>
+</body>
+</html>
