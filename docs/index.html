@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Where Am I? Find My Location &amp; GPS Coordinates | Veyndesk</title>
-<meta name="description" content="Find your exact location, latitude and longitude with your device's GPS on a live map. Look up any IP address location too. Free, no sign-up.">
+<title>What Is My Location? Where Am I Right Now – See My Address</title>
+<meta name="description" content="See your exact address, city and location on a map instantly. Free, no app, no sign-up. Works on phone and computer, and shows your GPS coordinates too.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Veyndesk">
 <meta name="application-name" content="Location Tracker">
@@ -16,8 +16,8 @@
 <!-- Open Graph / social previews -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Veyndesk">
-<meta property="og:title" content="Where Am I? Find My Location &amp; GPS Coordinates">
-<meta property="og:description" content="Find your exact latitude and longitude with GPS on a live map, or look up the location of any IP address. Free, no sign-up.">
+<meta property="og:title" content="What Is My Location? Where Am I Right Now – See My Address">
+<meta property="og:description" content="See your exact address, city and location on a map instantly. Free, no app, no sign-up.">
 <meta property="og:url" content="https://veyndesk.github.io/Locationtracker/">
 <meta property="og:image" content="https://veyndesk.github.io/Locationtracker/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -25,8 +25,8 @@
 <meta property="og:image:alt" content="Location Tracker by Veyndesk — find your GPS coordinates on a map">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Where Am I? Find My Location &amp; GPS Coordinates">
-<meta name="twitter:description" content="Find your exact latitude and longitude with GPS on a live map, or look up any IP address location.">
+<meta name="twitter:title" content="What Is My Location? Where Am I Right Now – See My Address">
+<meta name="twitter:description" content="See your exact address, city and location on a map instantly. Free, no app, no sign-up.">
 <meta name="twitter:image" content="https://veyndesk.github.io/Locationtracker/og-image.png">
 
 <!-- Icons & app -->
@@ -55,9 +55,9 @@
       "@type": "WebApplication",
       "@id": "https://veyndesk.github.io/Locationtracker/#app",
       "name": "Location Tracker",
-      "alternateName": ["Where Am I", "Find My Location"],
+      "alternateName": ["What Is My Location", "Where Am I", "Location Checker", "Find My Location"],
       "url": "https://veyndesk.github.io/Locationtracker/",
-      "description": "Find your exact location and GPS coordinates on a live map using your device's GPS, or look up the approximate location of any IP address.",
+      "description": "See your current address, city and exact location on a live map using your device's GPS, with latitude and longitude, or look up the approximate location of any IP address.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any (web browser)",
       "browserRequirements": "Requires a modern browser with JavaScript and the Geolocation API",
@@ -65,6 +65,7 @@
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "image": "https://veyndesk.github.io/Locationtracker/og-image.png",
       "featureList": [
+        "Shows your current street address",
         "Precise GPS location with accuracy circle",
         "Latitude and longitude coordinates",
         "IP address location lookup (IPv4 and IPv6)",
@@ -76,6 +77,11 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is my location right now?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Open this page and your approximate city appears straight away. Press “Show my exact address” and allow location access to see your street address, coordinates and a map pin from your device's GPS." }
+        },
         {
           "@type": "Question",
           "name": "How do I find my exact location?",
@@ -388,6 +394,25 @@
   .faq details[open] summary::after { content: "–"; }
   .faq details p { margin: 8px 0 0; color: var(--muted); }
 
+  /* ---------- answer banner ---------- */
+  .answer {
+    margin: 0 0 16px; padding: 22px; display: grid; gap: 14px; align-items: center;
+    grid-template-columns: auto minmax(0, 1fr);
+    background: linear-gradient(135deg, var(--accent-soft), transparent 70%), var(--surface);
+  }
+  .answer .pin {
+    width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+    background: var(--accent); color: #fff; flex: none;
+  }
+  .answer .pin svg { width: 26px; height: 26px; }
+  .answer-k { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 650; }
+  .answer-main { font-size: clamp(20px, 3.4vw, 28px); font-weight: 700; letter-spacing: -.02em; line-height: 1.2; margin: 2px 0 4px; overflow-wrap: anywhere; }
+  .answer-sub { color: var(--muted); margin: 0; font-size: 14px; }
+  .answer .row { grid-column: 1 / -1; }
+  .answer.exact .answer-k { color: var(--good); }
+  .skeleton { display: inline-block; width: min(320px, 70%); height: 1em; border-radius: 6px; background: var(--surface-2); vertical-align: middle; }
+  @media (max-width: 520px) { .answer { grid-template-columns: minmax(0, 1fr); } .answer .pin { display: none; } }
+
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
 </head>
@@ -421,8 +446,26 @@
 <section id="panel-me" role="tabpanel" aria-labelledby="tabMe">
 
   <div class="hero">
-    <h1>Where am I? Find my exact location</h1>
-    <p>Get your precise latitude and longitude from your device's GPS and see it on a live map. An IP-based estimate is shown as a fallback. Free, no sign-up, and nothing is stored.</p>
+    <h1>What is my location? Where am I right now?</h1>
+    <p>See your current address, city and exact spot on a map, with your GPS coordinates. Free, no app, no sign-up, and nothing is stored.</p>
+  </div>
+
+  <div class="card answer" id="answer" aria-live="polite">
+    <div class="pin" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+    </div>
+    <div>
+      <div class="answer-k" id="answerK">Your location</div>
+      <p class="answer-main" id="answerMain"><span class="skeleton"></span></p>
+      <p class="answer-sub" id="answerSub">Finding where you are…</p>
+    </div>
+    <div class="row">
+      <button id="answerLocate" class="primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        Show my exact address
+      </button>
+      <button id="copyAddr" class="hidden">Copy address</button>
+    </div>
   </div>
 
   <div class="grid two">
@@ -601,6 +644,7 @@
 
   <div class="card faq">
     <h2 style="font-size:18px;margin:0 0 14px">Frequently asked questions</h2>
+    <details><summary>What is my location right now?</summary><p>Open this page and your approximate city appears straight away. Press “Show my exact address” and allow location access to see your street address, coordinates and a map pin from your device's GPS.</p></details>
     <details><summary>How do I find my exact location?</summary><p>Press “Get my location” and allow location access. The tool listens to your device's GPS for up to 20 seconds and keeps the most accurate reading, usually within 5–20 metres outdoors.</p></details>
     <details><summary>How do I get my latitude and longitude?</summary><p>Once your location is found, your latitude and longitude are shown in decimal degrees. Use “Copy coordinates” to copy them, or open them directly in Google Maps.</p></details>
     <details><summary>How accurate is IP address location?</summary><p>IP location shows where an internet provider registered a range of addresses, not where a device is. It is usually accurate to the city, with typical errors of 5–50&nbsp;km, and can be much further off for mobile networks and VPNs.</p></details>
@@ -791,6 +835,76 @@
   $('focusPrecise').addEventListener('click', () => setFocus('precise'));
   $('focusIp').addEventListener('click', () => setFocus('ip'));
 
+  /* ------------------ answer banner + reverse geocoding --------------- */
+  let address = null;          // { line1, line2, full, provider }
+  let addrKey = null;
+  const geoCache = new Map();
+
+  function setAnswer(kind, main, sub) {
+    $('answer').classList.toggle('exact', kind === 'exact');
+    $('answerK').textContent = kind === 'exact' ? 'You are here' : kind === 'approx' ? 'You are near' : 'Your location';
+    $('answerMain').textContent = main;
+    $('answerSub').textContent = sub || '';
+  }
+
+  async function reverseGeocode(lat, lon) {
+    const key = lat.toFixed(4) + ',' + lon.toFixed(4);
+    if (geoCache.has(key)) return geoCache.get(key);
+    const lang = encodeURIComponent((navigator.languages || [navigator.language || 'en']).slice(0, 2).concat('en').join(','));
+    let result = null;
+    // 1) OpenStreetMap Nominatim — street-level address.
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 8000);
+      const r = await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&lat=' +
+        lat + '&lon=' + lon + '&accept-language=' + lang, { signal: ctrl.signal, headers: { Accept: 'application/json' } });
+      clearTimeout(t);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const d = await r.json();
+      const a = d.address || {};
+      const street = [a.house_number, a.road || a.pedestrian || a.footway || a.path].filter(Boolean).join(' ');
+      const area = a.suburb || a.neighbourhood || a.quarter || a.hamlet || a.village;
+      const city = a.city || a.town || a.municipality || a.village || a.county;
+      const line1 = street || d.name || area || city;
+      const line2 = [street ? area : null, city !== line1 ? city : null, a.state, a.postcode, a.country]
+        .filter((x, i, arr) => x && arr.indexOf(x) === i).join(', ');
+      if (line1) result = { line1, line2, full: d.display_name || [line1, line2].join(', '), provider: 'OpenStreetMap' };
+    } catch {}
+    // 2) BigDataCloud — city / area level fallback.
+    if (!result) {
+      try {
+        const d = await fetchJson('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat +
+          '&longitude=' + lon + '&localityLanguage=en');
+        const line1 = d.locality || d.city;
+        const line2 = [d.city !== line1 ? d.city : null, d.principalSubdivision, d.postcode, d.countryName].filter(Boolean).join(', ');
+        if (line1) result = { line1, line2, full: [line1, line2].filter(Boolean).join(', '), provider: 'BigDataCloud' };
+      } catch {}
+    }
+    if (result) geoCache.set(key, result);
+    return result;
+  }
+
+  async function showAddressFor(fix) {
+    const key = fix.latitude.toFixed(4) + ',' + fix.longitude.toFixed(4);
+    if (key === addrKey) return;
+    addrKey = key;
+    const a = await reverseGeocode(fix.latitude, fix.longitude);
+    if (key !== addrKey) return;  // a newer fix arrived meanwhile
+    const acc = '± ' + Math.round(fix.accuracyMeters) + ' m';
+    if (a) {
+      address = a;
+      if (bestFix) bestFix.address = a.full;
+      setAnswer('exact', a.line1, [a.line2, acc].filter(Boolean).join(' · '));
+      $('copyAddr').classList.remove('hidden');
+      document.title = a.line1 + ' – Where Am I Right Now';
+    } else {
+      setAnswer('exact', fmt(fix.latitude, 5) + ', ' + fmt(fix.longitude, 5), 'Address lookup is unavailable right now · ' + acc);
+    }
+  }
+
+  $('answerLocate').addEventListener('click', () => { if (!cancel) run(); });
+  $('copyAddr').addEventListener('click', () => address && copy(address.full, 'Address'));
+
   /* ---------------- core: watchPosition, keep best fix --------------- */
   function trackBestFix({ targetAccuracy, maxDurationMs, onReading, onDone, onError }) {
     let best = null, count = 0, watchId = null, timer = null, finished = false, lastError = null;
@@ -920,6 +1034,8 @@
     $('stop').disabled = false;
     $('radar').classList.add('busy');
     setStatus('Locating…', 'Waiting for the first fix. Allow access if your browser asks.');
+    if (!bestFix) $('answerSub').textContent = 'Getting your exact address… allow location access if your browser asks.';
+    $('answerLocate').disabled = true;
 
     const tick = setInterval(() => {
       const left = Math.max(0, (maxDurationMs - (Date.now() - t0)) / 1000);
@@ -934,6 +1050,7 @@
       $('start').disabled = false;
       $('stop').disabled = true;
       $('radar').classList.remove('busy');
+      $('answerLocate').disabled = false;
       cancel = null;
       readPermission().then((s) => { permState = s; renderDiagnostics(); });
     };
@@ -945,6 +1062,7 @@
         logReading(pos, improved, n);
         if (improved) {
           render(pos, n, 'refining…');
+          if (pos.coords.accuracy <= 200) showAddressFor(bestFix);
           // ring shows how close we are to the target accuracy
           const a = pos.coords.accuracy;
           setRing(Math.min(1, Math.log10(5000 / a) / Math.log10(5000 / targetAcc)), accClass(a));
@@ -952,6 +1070,8 @@
       },
       onDone: (pos, n, reason) => {
         render(pos, n, reason);
+        showAddressFor(bestFix);
+        $('answerLocate').lastChild.textContent = ' Refresh my location';
         setRing(1, accClass(pos.coords.accuracy));
         setStatus('Located · ± ' + Math.round(pos.coords.accuracy) + ' m',
           reason === 'target reached' ? 'Target accuracy reached.' :
@@ -968,6 +1088,8 @@
         };
         setRing(0);
         setStatus('Could not get a fix', ipData ? 'Showing your IP-based estimate instead.' : '');
+        if (!bestFix) $('answerSub').textContent = (ipData ? 'Approximate, from your internet connection. ' : '') +
+          'Allow location access to see your exact address.';
         showHelp(msg[err.code] || err.message, err.code === 1 ? 'permission' : 'other');
         if (ipData) setFocus('ip');
         done();
@@ -1114,11 +1236,17 @@
         '<dt>Difference</dt><dd id="ipdelta">—</dd>' +
         '</dl>';
       compareWithIp();
+      if (!bestFix) {
+        const place = [d.city, d.region, d.country].filter((x, i, a) => x && a.indexOf(x) === i);
+        setAnswer('approx', place.length ? place.join(', ') : 'Unknown area',
+          'Approximate, from your internet connection. Tap below for your exact street address.');
+      }
       $('focusIp').disabled = false;
       drawIp();
       if (!bestFix) setFocus('ip');
     })
     .catch((e) => {
+      if (!bestFix) setAnswer('none', 'Tap below to find your location', 'We need your permission to read your device\'s GPS.');
       $('ipBadge').className = 'pill bad';
       $('ipBadge').textContent = 'unavailable';
       $('ip').innerHTML = '<p class="msg bad" style="margin:0">' + esc(e.message) + '</p>';
