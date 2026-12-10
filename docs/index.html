@@ -413,6 +413,15 @@
   .skeleton { display: inline-block; width: min(320px, 70%); height: 1em; border-radius: 6px; background: var(--surface-2); vertical-align: middle; }
   @media (max-width: 520px) { .answer { grid-template-columns: minmax(0, 1fr); } .answer .pin { display: none; } }
 
+  .tools { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .tool { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); color: var(--text); box-shadow: var(--shadow); transition: border-color .15s; }
+  .tool:hover { border-color: var(--accent); text-decoration: none; }
+  .tool .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); flex: none; font-size: 21px; }
+  .tool b { display: block; font-size: 15px; }
+  .tool span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+  .tool[aria-current="page"] { border-color: var(--accent); }
+  @media (max-width: 420px) { header.top .seg button { padding: 7px 9px; font-size: 12.5px; } }
+
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
 </head>
@@ -434,6 +443,7 @@
       <button id="tabMe" role="tab" aria-selected="true" aria-controls="panel-me">My location</button>
       <button id="tabLookup" role="tab" aria-selected="false" aria-controls="panel-lookup">IP lookup</button>
     </nav>
+    <a class="btn icon-btn" href="tools/" aria-label="All location tools" title="All tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></a>
     <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     </button>
@@ -651,6 +661,9 @@
     <details><summary>Is my location stored or shared?</summary><p>No. Everything runs in your browser. There is no server and nothing is saved. Your browser only contacts the map tile server and the IP lookup providers.</p></details>
     <details><summary>Why is my location wrong or not working?</summary><p>Make sure location services are on for your device and browser, allow access for this site, and try near a window or outdoors. Desktop computers without GPS rely on Wi-Fi, which is less precise.</p></details>
   </div>
+
+  <div><h2>More free location tools</h2><p class="lead">ZIP code finder, compass and Qibla, share your location, land area in perches and more.</p></div>
+  <div class="tools"><a class="tool" href="./" aria-current="page"><span class="ic" aria-hidden="true">📍</span><div><b>Where am I?</b><span>See your current address, city and GPS coordinates on a map.</span></div></a><a class="tool" href="zip-code/"><span class="ic" aria-hidden="true">📮</span><div><b>My ZIP / postal code</b><span>Find the postal code where you are, or for any place.</span></div></a><a class="tool" href="my-ip/"><span class="ic" aria-hidden="true">🌐</span><div><b>What is my IP?</b><span>Your public IPv4 and IPv6 address, internet provider and VPN check.</span></div></a><a class="tool" href="compass/"><span class="ic" aria-hidden="true">🧭</span><div><b>Compass &amp; Qibla</b><span>Online compass for your phone, with the Qibla direction.</span></div></a><a class="tool" href="share-location/"><span class="ic" aria-hidden="true">📤</span><div><b>Share my location</b><span>Send your exact location by WhatsApp, link or QR code.</span></div></a><a class="tool" href="land-area/"><span class="ic" aria-hidden="true">📐</span><div><b>Land area calculator</b><span>Measure land on a satellite map in perches, acres and hectares.</span></div></a><a class="tool" href="#lookup"><span class="ic" aria-hidden="true">🔎</span><div><b>IP address lookup</b><span>See the city and ISP that any IP address belongs to.</span></div></a></div>
 </section>
 
 </main>
@@ -658,6 +671,7 @@
 <footer>
   <div class="wrap">
     <span>© <span id="year"></span> <a href="https://veyndesk.github.io/">Veyndesk</a></span>
+    <a href="tools/">All location tools</a>
     <a href="https://github.com/veyndesk/Locationtracker" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
     <span>Map data © OpenStreetMap contributors</span>
     <span>IP data: ipwho.is · ipapi.co · GeoJS · Flags: flagcdn.com</span>

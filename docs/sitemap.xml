@@ -3,7 +3,36 @@
   <url>
     <loc>https://veyndesk.github.io/Locationtracker/</loc>
     <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://veyndesk.github.io/Locationtracker/tools/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://veyndesk.github.io/Locationtracker/zip-code/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://veyndesk.github.io/Locationtracker/my-ip/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://veyndesk.github.io/Locationtracker/compass/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://veyndesk.github.io/Locationtracker/share-location/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://veyndesk.github.io/Locationtracker/land-area/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>
