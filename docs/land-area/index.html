@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Land Area Calculator on Map – Perches, Acres &amp; Hectares</title>
+<meta name="description" content="Measure land area on a satellite map. Tap the corners of a plot to get the area in perches, acres, roods, hectares and square feet, plus the perimeter. Free.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://veyndesk.github.io/Locationtracker/land-area/">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Veyndesk">
+<meta property="og:title" content="Land Area Calculator on Map – Perches, Acres &amp; Hectares">
+<meta property="og:description" content="Measure land area on a satellite map. Tap the corners of a plot to get the area in perches, acres, roods, hectares and square feet, plus the perimeter. Free.">
+<meta property="og:url" content="https://veyndesk.github.io/Locationtracker/land-area/">
+<meta property="og:image" content="https://veyndesk.github.io/Locationtracker/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/tools.css">
+<link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Land area calculator", "url": "https://veyndesk.github.io/Locationtracker/land-area/", "description": "Measure land area on a satellite map. Tap the corners of a plot to get the area in perches, acres, roods, hectares and square feet, plus the perimeter. Free.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://veyndesk.github.io/Locationtracker/og-image.png", "publisher": {"@type": "Organization", "name": "Veyndesk", "url": "https://veyndesk.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Location tools", "item": "https://veyndesk.github.io/Locationtracker/tools/"}, {"@type": "ListItem", "position": 2, "name": "Land area calculator", "item": "https://veyndesk.github.io/Locationtracker/land-area/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many perches are in an acre?", "acceptedAnswer": {"@type": "Answer", "text": "There are 160 perches in an acre, and 40 perches in a rood. One perch is about 25.29 square metres, or 272.25 square feet."}}, {"@type": "Question", "name": "Can I measure land by walking around it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Stand at each corner and tap “Add point here (GPS)”. Phone GPS is usually accurate to about 3–10 metres, so this is best for larger plots."}}, {"@type": "Question", "name": "Is this accurate enough for a land deed?", "acceptedAnswer": {"@type": "Answer", "text": "It is a good estimate for planning and checking. Legal boundaries and deeds need a survey by a licensed surveyor."}}, {"@type": "Question", "name": "What does 1A 2R 10P mean?", "acceptedAnswer": {"@type": "Answer", "text": "It is land written as acres, roods and perches: 1 acre, 2 roods and 10 perches, which is 250 perches in total."}}]}]}</script>
+<style>#map{height:min(62vh,520px);cursor:crosshair}
+.seg{display:inline-flex;padding:3px;gap:3px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
+.seg button{border:0;background:transparent;min-height:34px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.vtx{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #ff3b30;box-shadow:0 1px 4px rgba(0,0,0,.4)}</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2f6bff"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><circle cx="16" cy="16" r="4.5" fill="#fff"/></svg><span>Location Tools<small>by Veyndesk</small></span></a>
+    <div class="spacer"></div>
+    <a class="btn small-btn" href="../tools/" aria-label="All tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All tools</span></a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="../tools/">Location tools</a> › Land area calculator</p>
+  <div class="hero"><h1>Land area calculator</h1><p>Tap the corners of a plot on the satellite map, or walk the boundary with GPS, to measure its area in perches, acres and more.</p></div>
+  
+<div class="stack">
+  <div class="card" style="padding:12px">
+    <form id="findForm" class="row" autocomplete="off" style="margin-bottom:10px">
+      <input type="search" id="find" class="grow" placeholder="Search a place, e.g. Kurunegala" aria-label="Search a place" enterkeyhint="search">
+      <button type="submit" class="small-btn">Go</button>
+      <button type="button" class="small-btn" id="meBtn" title="Go to my location">📍 Me</button>
+    </form>
+    <div class="map" id="map"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="small-btn" id="undoBtn" disabled>↶ Undo</button>
+      <button class="small-btn" id="clearBtn" disabled>Clear</button>
+      <button class="small-btn" id="gpsPtBtn">➕ Add point here (GPS)</button>
+      <div class="spacer"></div>
+      <div class="seg" role="group" aria-label="Map type">
+        <button class="small-btn" id="satBtn" aria-pressed="true">Satellite</button>
+        <button class="small-btn" id="mapBtn" aria-pressed="false">Map</button>
+      </div>
+    </div>
+    <p class="msg" id="hint">Tap the map at each corner of the land. Drag a corner to adjust it.</p>
+  </div>
+
+  <div class="result">
+    <div class="k">Area</div>
+    <div class="v" id="areaMain">0 perches</div>
+    <p class="sub" id="areaSub">Mark at least 3 corners.</p>
+    <div class="row"><button class="big-btn" id="copyArea" disabled>Copy result</button></div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h2>All units</h2></div>
+    <dl class="kv" id="units"></dl>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>Land unit converter</h2></div>
+    <div class="row">
+      <input type="number" id="cvVal" class="grow" value="20" min="0" step="any" inputmode="decimal" aria-label="Value">
+      <select id="cvUnit" class="grow" aria-label="Unit" style="flex:1 1 140px"></select>
+    </div>
+    <dl class="kv" id="cvOut" style="margin-top:12px"></dl>
+  </div>
+</div>
+  <section class="info">
+    <div><h2>How it works</h2></div><div class="steps"><div class="card"><h3><b>1</b>Find the land</h3><p>Search the place or tap “📍 Me”, then zoom in on the satellite map.</p></div><div class="card"><h3><b>2</b>Tap each corner</h3><p>Tap the map at every corner of the plot. Drag a corner to fine-tune it.</p></div><div class="card"><h3><b>3</b>Read the area</h3><p>See it in perches, acres-roods-perches, hectares, square feet and more. Copy it with one tap.</p></div></div><div class="card faq"><h2 style="font-size:18px;margin:0 0 14px">Frequently asked questions</h2><details><summary>How many perches are in an acre?</summary><p>There are 160 perches in an acre, and 40 perches in a rood. One perch is about 25.29 square metres, or 272.25 square feet.</p></details><details><summary>Can I measure land by walking around it?</summary><p>Yes. Stand at each corner and tap “Add point here (GPS)”. Phone GPS is usually accurate to about 3–10 metres, so this is best for larger plots.</p></details><details><summary>Is this accurate enough for a land deed?</summary><p>It is a good estimate for planning and checking. Legal boundaries and deeds need a survey by a licensed surveyor.</p></details><details><summary>What does 1A 2R 10P mean?</summary><p>It is land written as acres, roods and perches: 1 acre, 2 roods and 10 perches, which is 250 perches in total.</p></details></div>
+    <div><h2>More free location tools</h2></div><div class="tools"><a class="tool" href="../"><span class="ic" aria-hidden="true">📍</span><div><b>Where am I?</b><span>See your current address, city and GPS coordinates on a map.</span></div></a><a class="tool" href="../zip-code/"><span class="ic" aria-hidden="true">📮</span><div><b>My ZIP / postal code</b><span>Find the postal code where you are, or for any place.</span></div></a><a class="tool" href="../my-ip/"><span class="ic" aria-hidden="true">🌐</span><div><b>What is my IP?</b><span>Your public IPv4 and IPv6 address, internet provider and VPN check.</span></div></a><a class="tool" href="../compass/"><span class="ic" aria-hidden="true">🧭</span><div><b>Compass &amp; Qibla</b><span>Online compass for your phone, with the Qibla direction.</span></div></a><a class="tool" href="../share-location/"><span class="ic" aria-hidden="true">📤</span><div><b>Share my location</b><span>Send your exact location by WhatsApp, link or QR code.</span></div></a><a class="tool" href="../land-area/" aria-current="page"><span class="ic" aria-hidden="true">📐</span><div><b>Land area calculator</b><span>Measure land on a satellite map in perches, acres and hectares.</span></div></a><a class="tool" href="../#lookup"><span class="ic" aria-hidden="true">🔎</span><div><b>IP address lookup</b><span>See the city and ISP that any IP address belongs to.</span></div></a></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> <a href="https://veyndesk.github.io/">Veyndesk</a></span>
+    <a href="../">Where am I?</a>
+    <a href="../tools/">All tools</a>
+    <a href="https://github.com/veyndesk/Locationtracker" rel="noopener">Source on GitHub</a>
+    <span>Nothing you do here is stored.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/tools.js"></script>
+<script src="../vendor/leaflet/leaflet.js"></script>
+<script>
+
+const { $, esc, copy, locate, geoError, search, makeMap } = VT;
+// 1 perch = 1 square rod = 25.29285264 m²; 160 perches = 1 acre; 40 perches = 1 rood.
+const UNITS = [
+  ['perch', 'Perches', 25.29285264], ['acre', 'Acres', 4046.8564224], ['rood', 'Roods', 1011.7141056],
+  ['ha', 'Hectares', 10000], ['m2', 'Square metres', 1], ['ft2', 'Square feet', 0.09290304],
+  ['yd2', 'Square yards', 0.83612736], ['km2', 'Square kilometres', 1e6], ['cent', 'Cents', 40.468564224],
+];
+const fmt = (n, d = 2) => n.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: n && n < 10 ? Math.min(d, 2) : 0 });
+function arp(m2) { // acres-roods-perches, the way land is written in Sri Lankan deeds
+  let p = m2 / 25.29285264; const a = Math.floor(p / 160); p -= a * 160; const r = Math.floor(p / 40); p -= r * 40;
+  return a + 'A ' + r + 'R ' + p.toFixed(2) + 'P';
+}
+// geodesic polygon area (same formula as Leaflet.draw / Google geometry library)
+function area(pts) {
+  if (pts.length < 3) return 0;
+  const R = 6378137, rad = Math.PI / 180; let s = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const p1 = pts[i], p2 = pts[(i + 1) % pts.length];
+    s += (p2.lng - p1.lng) * rad * (2 + Math.sin(p1.lat * rad) + Math.sin(p2.lat * rad));
+  }
+  return Math.abs(s * R * R / 2);
+}
+function perimeter(pts) {
+  if (pts.length < 2) return 0; let d = 0;
+  for (let i = 0; i < pts.length; i++) { if (i === pts.length - 1 && pts.length < 3) break; d += L.latLng(pts[i]).distanceTo(pts[(i + 1) % pts.length]); }
+  return d;
+}
+
+const map = makeMap($('map'), { satellite: true });
+let pts = [], markers = [], poly = null, line = null;
+const icon = () => L.divIcon({ className: '', html: '<div class="vtx"></div>', iconSize: [18, 18], iconAnchor: [9, 9] });
+function redraw() {
+  if (!map) return;
+  const ll = pts.map((p) => [p.lat, p.lng]);
+  if (poly) { poly.remove(); poly = null; } if (line) { line.remove(); line = null; }
+  if (pts.length >= 3) poly = L.polygon(ll, { color: '#ff3b30', weight: 2.5, fillColor: '#ff3b30', fillOpacity: .22 }).addTo(map);
+  else if (pts.length === 2) line = L.polyline(ll, { color: '#ff3b30', weight: 2.5 }).addTo(map);
+  const a = area(pts), per = perimeter(pts);
+  $('areaMain').textContent = fmt(a / 25.29285264) + ' perches';
+  $('areaSub').textContent = pts.length < 3 ? 'Mark at least 3 corners (' + pts.length + ' so far).' :
+    fmt(a / 4046.8564224, 3) + ' acres · ' + arp(a) + ' · perimeter ' + fmt(per, 1) + ' m';
+  $('units').innerHTML = UNITS.map(([, n, f]) => '<dt>' + n + '</dt><dd>' + fmt(a / f, f > 1000 ? 4 : 2) + '</dd>').join('') +
+    '<dt>Acres-roods-perches</dt><dd>' + arp(a) + '</dd><dt>Perimeter</dt><dd>' + fmt(per, 1) + ' m · ' + fmt(per * 3.28084, 1) + ' ft</dd><dt>Corners</dt><dd>' + pts.length + '</dd>';
+  $('undoBtn').disabled = $('clearBtn').disabled = !pts.length;
+  $('copyArea').disabled = pts.length < 3;
+}
+function addPoint(lat, lng) {
+  const p = { lat, lng }; pts.push(p);
+  if (map) {
+    const m = L.marker([lat, lng], { icon: icon(), draggable: true, autoPan: true }).addTo(map);
+    m.on('drag', () => { const q = m.getLatLng(); p.lat = q.lat; p.lng = q.lng; redraw(); });
+    markers.push(m);
+  }
+  redraw();
+}
+if (map) {
+  map.setView([7.8731, 80.7718], 8);
+  map.on('click', (e) => addPoint(e.latlng.lat, e.latlng.lng));
+  VT.ipInfo().then((d) => { if (!pts.length && d.lat) map.setView([d.lat, d.lng], 13); }).catch(() => {});
+}
+$('undoBtn').addEventListener('click', () => { pts.pop(); const m = markers.pop(); m && m.remove(); redraw(); });
+$('clearBtn').addEventListener('click', () => { pts = []; markers.forEach((m) => m.remove()); markers = []; redraw(); });
+$('satBtn').addEventListener('click', () => { map && map.setBase('sat'); $('satBtn').setAttribute('aria-pressed', 'true'); $('mapBtn').setAttribute('aria-pressed', 'false'); });
+$('mapBtn').addEventListener('click', () => { map && map.setBase('street'); $('mapBtn').setAttribute('aria-pressed', 'true'); $('satBtn').setAttribute('aria-pressed', 'false'); });
+$('meBtn').addEventListener('click', async () => {
+  try { const f = await locate({ target: 30, maxMs: 10000 }); map && map.setView([f.lat, f.lng], 19); }
+  catch (e) { $('hint').textContent = geoError(e); }
+});
+$('gpsPtBtn').addEventListener('click', async () => {
+  const b = $('gpsPtBtn'); b.disabled = true; b.textContent = 'Getting GPS…';
+  try {
+    const f = await locate({ target: 8, maxMs: 15000 });
+    addPoint(f.lat, f.lng); map && map.setView([f.lat, f.lng], Math.max(map.getZoom(), 18));
+    $('hint').textContent = 'Corner ' + pts.length + ' added (± ' + Math.round(f.acc) + ' m). Walk to the next corner and tap again.';
+  } catch (e) { $('hint').textContent = geoError(e); }
+  finally { b.disabled = false; b.textContent = '➕ Add point here (GPS)'; }
+});
+$('findForm').addEventListener('submit', async (e) => {
+  e.preventDefault(); const q = $('find').value.trim(); if (!q || !map) return;
+  try {
+    const [h] = await search(q, 1);
+    if (!h) { $('hint').textContent = 'Place not found.'; return; }
+    if (h.bbox) map.fitBounds([[h.bbox[0], h.bbox[2]], [h.bbox[1], h.bbox[3]]], { maxZoom: 18 }); else map.setView([h.lat, h.lng], 17);
+  } catch { $('hint').textContent = 'Search is unavailable right now.'; }
+});
+$('copyArea').addEventListener('click', () => {
+  const a = area(pts);
+  copy('Land area: ' + fmt(a / 25.29285264) + ' perches (' + arp(a) + '), ' + fmt(a / 4046.8564224, 3) + ' acres, ' + fmt(a / 10000, 4) + ' ha, ' +
+    fmt(a, 1) + ' m², ' + fmt(a / 0.09290304, 0) + ' sq ft. Perimeter ' + fmt(perimeter(pts), 1) + ' m.', 'Result');
+});
+
+// converter
+$('cvUnit').innerHTML = UNITS.map(([k, n]) => '<option value="' + k + '">' + n + '</option>').join('');
+function convert() {
+  const v = parseFloat($('cvVal').value) || 0, u = UNITS.find(([k]) => k === $('cvUnit').value), m2 = v * u[2];
+  $('cvOut').innerHTML = UNITS.filter(([k]) => k !== u[0]).map(([, n, f]) => '<dt>' + n + '</dt><dd>' + fmt(m2 / f, 4) + '</dd>').join('') +
+    '<dt>A-R-P</dt><dd>' + arp(m2) + '</dd>';
+}
+$('cvVal').addEventListener('input', convert); $('cvUnit').addEventListener('change', convert); convert();
+redraw();
+
+</script>
+</body>
+</html>
